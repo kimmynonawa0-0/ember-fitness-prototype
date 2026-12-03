@@ -6,6 +6,7 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import ExerciseLibraryScreen from './ExerciseLibraryScreen';
 import HistoryScreen from './HistoryScreen';
 import HomeScreen from './HomeScreen';
+import TabIcon from './TabIcon';
 import { WorkoutProvider, useWorkoutContext } from './WorkoutContext';
 import styles from './styles';
 
@@ -78,17 +79,35 @@ function AppNavigation() {
           <Tab.Screen
             name="Home"
             component={HomeScreen}
-            options={{ title: 'Today', tabBarLabel: 'Today' }}
+            options={{
+              title: 'Today',
+              tabBarLabel: 'Today',
+              tabBarIcon: ({ color, size }) => (
+                <TabIcon name="today" color={color} size={size} />
+              ),
+            }}
           />
           <Tab.Screen
             name="History"
             component={HistoryScreen}
-            options={{ title: 'History', tabBarLabel: 'History' }}
+            options={{
+              title: 'History',
+              tabBarLabel: 'History',
+              tabBarIcon: ({ color, size }) => (
+                <TabIcon name="history" color={color} size={size} />
+              ),
+            }}
           />
           <Tab.Screen
             name="Exercises"
             component={ExerciseLibraryScreen}
-            options={{ title: 'Explore', tabBarLabel: 'Explore' }}
+            options={{
+              title: 'Explore',
+              tabBarLabel: 'Explore',
+              tabBarIcon: ({ color, size }) => (
+                <TabIcon name="explore" color={color} size={size} />
+              ),
+            }}
           />
         </Tab.Navigator>
       </NavigationContainer>
