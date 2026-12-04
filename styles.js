@@ -127,9 +127,6 @@ const styles = StyleSheet.create({
   tabBar: {
     backgroundColor: '#181818',
     borderTopColor: '#343434',
-    height: 62,
-    paddingTop: 5,
-    paddingBottom: 5,
   },
   tabBarLabel: {
     fontSize: 12,

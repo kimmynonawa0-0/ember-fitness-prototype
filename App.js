@@ -2,7 +2,11 @@ import React from 'react';
 import { ActivityIndicator, StatusBar, Text, TouchableOpacity, View } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+import {
+  SafeAreaProvider,
+  SafeAreaView,
+  useSafeAreaInsets,
+} from 'react-native-safe-area-context';
 import ExerciseLibraryScreen from './ExerciseLibraryScreen';
 import HistoryScreen from './HistoryScreen';
 import HomeScreen from './HomeScreen';
@@ -11,6 +15,9 @@ import { WorkoutProvider, useWorkoutContext } from './WorkoutContext';
 import styles from './styles';
 
 const Tab = createBottomTabNavigator();
+
+const TAB_BAR_HEIGHT = 62;
+const TAB_BAR_VERTICAL_PADDING = 5;
 
 function LoadingScreen() {
   return (
@@ -48,6 +55,7 @@ function StorageErrorScreen() {
 
 function AppNavigation() {
   const { isLoading, loadError, saveError } = useWorkoutContext();
+  const insets = useSafeAreaInsets();
 
   if (isLoading) {
     return <LoadingScreen />;
@@ -71,7 +79,16 @@ function AppNavigation() {
             headerShown: false,
             tabBarActiveTintColor: '#f07842',
             tabBarInactiveTintColor: '#888888',
-            tabBarStyle: styles.tabBar,
+            // Keep the same visual height on every device while adding the
+            // bottom inset so the icons and labels stay centered.
+            tabBarStyle: [
+              styles.tabBar,
+              {
+                height: TAB_BAR_HEIGHT + insets.bottom,
+                paddingTop: TAB_BAR_VERTICAL_PADDING,
+                paddingBottom: TAB_BAR_VERTICAL_PADDING + insets.bottom,
+              },
+            ],
             tabBarLabelStyle: styles.tabBarLabel,
             tabBarHideOnKeyboard: true,
           }}
