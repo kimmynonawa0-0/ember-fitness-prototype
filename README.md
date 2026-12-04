@@ -18,6 +18,7 @@ There is no sign-in, backend, or cloud synchronization. Workout history stays on
 - `HomeScreen.js` validates and records today's exercises.
 - `HistoryScreen.js` displays, edits, filters, and deletes workout records with `FlatList`.
 - `ExerciseLibraryScreen.js` fetches and searches the wger exercise guide using `useEffect` and `async`/`await`.
+- `TabIcon.js` draws the bottom-tab icons with React Native Views so the app does not need an icon font package.
 - `AppHeader.js` keeps the screen header consistent; `styles.js` contains the shared Flexbox styles.
 - `workoutUtils.js` contains the small date, validation, and total-rep helpers.
 - `PROTOTYPE_DEFENSE_GUIDE.md` explains the app flow and gives a defense walkthrough.
@@ -42,9 +43,10 @@ Use Expo Go to scan the QR code. The project uses Expo SDK 57; `AGENTS.md` links
 
 ## Defense demonstration
 
-1. Open **Explore**, search for an exercise, and tap **Log this exercise**. Point out the loading/error states and the navigation parameter that prefills Today.
-2. Enter a repetition count on **Today** and save. Explain the controlled inputs, validation, Context action, and immutable array update.
-3. Open **History**, edit the saved record, then delete it. Point out `FlatList`, the edit modal, and the delete confirmation.
-4. Reload the app and show that the record remains. Explain the AsyncStorage read/write and JSON conversion.
+1. Point out the **Today**, **History**, and **Explore** tab icons. Switch tabs to show the orange active tint and gray inactive tint.
+2. Open **Explore**, search for an exercise, and tap **Log this exercise**. Point out the loading/error states and the navigation parameter that prefills Today.
+3. Enter a repetition count on **Today** and save. Explain the controlled inputs, validation, Context action, and immutable array update.
+4. Open **History**, edit the saved record, then delete it. Point out `FlatList`, the edit modal, and the delete confirmation.
+5. Reload the app and show that the record remains. Explain the AsyncStorage read/write and JSON conversion.
 
 Exercise names and descriptions come from wger; individual records display their source/creator and license where provided. If the API is unavailable, local workout tracking still works.
