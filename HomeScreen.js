@@ -9,7 +9,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import AppHeader from './AppHeader';
 import { useWorkoutContext } from './WorkoutContext';
-import { getTotalReps, isToday, isValidExerciseName } from './workoutUtils';
+import { getTotalReps, isToday, parseWorkoutInput } from './workoutUtils';
 import styles from './styles';
 
 export default function HomeScreen({ navigation, route }) {
@@ -57,14 +57,9 @@ export default function HomeScreen({ navigation, route }) {
   }
 
   function addTodaysWorkout() {
-    const cleanedName = exercise.trim();
-    const repCount = Number(reps);
+    const workoutInput = parseWorkoutInput(exercise, reps);
 
-    if (
-      !isValidExerciseName(cleanedName) ||
-      !Number.isSafeInteger(repCount) ||
-      repCount <= 0
-    ) {
+    if (workoutInput === null) {
       setMessage('Enter an exercise name and a positive whole number of reps.');
       setMessageType('error');
       return;
@@ -72,14 +67,14 @@ export default function HomeScreen({ navigation, route }) {
 
     addWorkout({
       id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-      name: cleanedName,
-      reps: repCount,
+      name: workoutInput.name,
+      reps: workoutInput.reps,
       createdAt: new Date().toISOString(),
     });
 
     setExercise('');
     setReps('');
-    setMessage(`${cleanedName} was added to today's activity.`);
+    setMessage(`${workoutInput.name} was added to today's activity.`);
     setMessageType('success');
   }
 

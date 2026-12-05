@@ -14,7 +14,7 @@ import {
   formatWorkoutDate,
   getTotalReps,
   isToday,
-  isValidExerciseName,
+  parseWorkoutInput,
 } from './workoutUtils';
 import styles from './styles';
 
@@ -59,21 +59,16 @@ export default function HistoryScreen({ navigation }) {
   }
 
   function saveWorkoutChanges() {
-    const cleanedName = editName.trim();
-    const repCount = Number(editReps);
+    const workoutInput = parseWorkoutInput(editName, editReps);
 
-    if (
-      !isValidExerciseName(cleanedName) ||
-      !Number.isSafeInteger(repCount) ||
-      repCount <= 0
-    ) {
+    if (workoutInput === null) {
       setEditMessage('Enter an exercise name and a positive whole number of reps.');
       return;
     }
 
     updateWorkout(editingWorkout.id, {
-      name: cleanedName,
-      reps: repCount,
+      name: workoutInput.name,
+      reps: workoutInput.reps,
     });
     setNotice('Workout updated.');
     closeEditor();

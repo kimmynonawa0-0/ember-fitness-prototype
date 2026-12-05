@@ -7,6 +7,21 @@ export function isValidExerciseName(name) {
   );
 }
 
+export function parseWorkoutInput(name, reps) {
+  const cleanedName = name.trim();
+  const repCount = Number(reps);
+
+  if (
+    !isValidExerciseName(cleanedName) ||
+    !Number.isSafeInteger(repCount) ||
+    repCount <= 0
+  ) {
+    return null;
+  }
+
+  return { name: cleanedName, reps: repCount };
+}
+
 export function isToday(dateValue) {
   const workoutDate = new Date(dateValue);
 
