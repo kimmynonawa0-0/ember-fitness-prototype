@@ -128,7 +128,7 @@ export default function ExerciseLibraryScreen({ navigation }) {
         </Text>
         <TouchableOpacity
           style={styles.secondaryActionButton}
-          onPress={() => navigation.navigate('Home', { exerciseName: item.name })}
+          onPress={() => navigation.navigate('Today', { exerciseName: item.name })}
           accessibilityRole="button"
           accessibilityLabel={`Log ${item.name}`}
         >

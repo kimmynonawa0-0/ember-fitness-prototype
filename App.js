@@ -94,7 +94,7 @@ function AppNavigation() {
           }}
         >
           <Tab.Screen
-            name="Home"
+            name="Today"
             component={HomeScreen}
             options={{
               title: 'Today',
