@@ -237,6 +237,10 @@ const styles = StyleSheet.create({
     padding: 20,
     backgroundColor: 'rgba(0, 0, 0, 0.72)',
   },
+  modalScroll: {
+    flexGrow: 1,
+    justifyContent: 'center',
+  },
   modalCard: {
     backgroundColor: '#1d1d1f',
     padding: 20,

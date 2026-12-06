@@ -1,7 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import {
   FlatList,
+  KeyboardAvoidingView,
   Modal,
+  Platform,
+  ScrollView,
   Text,
   TextInput,
   TouchableOpacity,
@@ -188,46 +191,54 @@ export default function HistoryScreen({ navigation }) {
         animationType="fade"
         onRequestClose={closeEditor}
       >
-        <View style={styles.modalBackdrop}>
-          <View style={styles.modalCard}>
-            <Text style={styles.sectionTitle}>Edit workout</Text>
-            <Text style={styles.fieldLabel}>Exercise name</Text>
-            <TextInput
-              style={styles.input}
-              value={editName}
-              onChangeText={setEditName}
-              maxLength={60}
-              accessibilityLabel="Edit exercise name"
-            />
-            <Text style={styles.fieldLabel}>Repetitions</Text>
-            <TextInput
-              style={styles.input}
-              value={editReps}
-              onChangeText={setEditReps}
-              keyboardType="number-pad"
-              accessibilityLabel="Edit number of repetitions"
-            />
-            {editMessage !== '' && (
-              <Text style={styles.errorMessage} accessibilityRole="alert">
-                {editMessage}
-              </Text>
-            )}
-            <View style={styles.modalActions}>
-              <TouchableOpacity
-                style={styles.secondaryButton}
-                onPress={closeEditor}
-              >
-                <Text style={styles.secondaryButtonText}>Cancel</Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                style={styles.primaryButton}
-                onPress={saveWorkoutChanges}
-              >
-                <Text style={styles.buttonText}>Save changes</Text>
-              </TouchableOpacity>
+        <KeyboardAvoidingView
+          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+          style={styles.modalBackdrop}
+        >
+          <ScrollView
+            contentContainerStyle={styles.modalScroll}
+            keyboardShouldPersistTaps="handled"
+          >
+            <View style={styles.modalCard}>
+              <Text style={styles.sectionTitle}>Edit workout</Text>
+              <Text style={styles.fieldLabel}>Exercise name</Text>
+              <TextInput
+                style={styles.input}
+                value={editName}
+                onChangeText={setEditName}
+                maxLength={60}
+                accessibilityLabel="Edit exercise name"
+              />
+              <Text style={styles.fieldLabel}>Repetitions</Text>
+              <TextInput
+                style={styles.input}
+                value={editReps}
+                onChangeText={setEditReps}
+                keyboardType="number-pad"
+                accessibilityLabel="Edit number of repetitions"
+              />
+              {editMessage !== '' && (
+                <Text style={styles.errorMessage} accessibilityRole="alert">
+                  {editMessage}
+                </Text>
+              )}
+              <View style={styles.modalActions}>
+                <TouchableOpacity
+                  style={styles.secondaryButton}
+                  onPress={closeEditor}
+                >
+                  <Text style={styles.secondaryButtonText}>Cancel</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={styles.primaryButton}
+                  onPress={saveWorkoutChanges}
+                >
+                  <Text style={styles.buttonText}>Save changes</Text>
+                </TouchableOpacity>
+              </View>
             </View>
-          </View>
-        </View>
+          </ScrollView>
+        </KeyboardAvoidingView>
       </Modal>
 
       <Modal
