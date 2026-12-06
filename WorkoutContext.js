@@ -40,6 +40,7 @@ export function WorkoutProvider({ children }) {
   const [loadError, setLoadError] = useState('');
   const [saveError, setSaveError] = useState('');
   const [loadAttempt, setLoadAttempt] = useState(0);
+  const [saveAttempt, setSaveAttempt] = useState(0);
   const saveQueue = useRef(Promise.resolve());
 
   // Read saved data once when the provider mounts, and again if the user retries.
@@ -108,7 +109,7 @@ export function WorkoutProvider({ children }) {
     return () => {
       isActive = false;
     };
-  }, [isReady, workouts]);
+  }, [isReady, saveAttempt, workouts]);
 
   function addWorkout(workout) {
     setWorkouts(currentWorkouts => [...currentWorkouts, workout]);
@@ -131,6 +132,11 @@ export function WorkoutProvider({ children }) {
     setLoadAttempt(currentAttempt => currentAttempt + 1);
   }
 
+  function retrySave() {
+    setSaveError('');
+    setSaveAttempt(currentAttempt => currentAttempt + 1);
+  }
+
   async function clearSavedWorkouts() {
     try {
       await AsyncStorage.removeItem(STORAGE_KEY);
@@ -151,6 +157,7 @@ export function WorkoutProvider({ children }) {
     updateWorkout,
     deleteWorkout,
     retryLoading,
+    retrySave,
     clearSavedWorkouts,
   };
 
