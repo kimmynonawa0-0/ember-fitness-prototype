@@ -46,6 +46,7 @@ export default function ExerciseLibraryScreen({ navigation }) {
 
   // Load the exercise guide when this tab is first opened or refreshed.
   useEffect(() => {
+    const controller = new AbortController();
     let isActive = true;
 
     async function loadExercises() {
@@ -53,7 +54,9 @@ export default function ExerciseLibraryScreen({ navigation }) {
       setError('');
 
       try {
-        const response = await fetch(EXERCISE_API_URL);
+        const response = await fetch(EXERCISE_API_URL, {
+          signal: controller.signal,
+        });
 
         if (!response.ok) {
           throw new Error('The exercise service returned an error.');
@@ -73,7 +76,7 @@ export default function ExerciseLibraryScreen({ navigation }) {
           setExercises(exerciseList);
         }
       } catch (requestError) {
-        if (isActive) {
+        if (isActive && requestError.name !== 'AbortError') {
           setError('The exercise guide could not load. Check your connection and try again.');
         }
       } finally {
@@ -86,8 +89,9 @@ export default function ExerciseLibraryScreen({ navigation }) {
     loadExercises();
 
     return () => {
-      // Ignore a late network response after this screen is removed.
+      // Stop the request and ignore a late response when this screen is removed.
       isActive = false;
+      controller.abort();
     };
   }, [refreshCount]);
 
