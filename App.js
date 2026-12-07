@@ -54,7 +54,7 @@ function StorageErrorScreen() {
 }
 
 function AppNavigation() {
-  const { isLoading, loadError, saveError } = useWorkoutContext();
+  const { isLoading, loadError, saveError, retrySave } = useWorkoutContext();
   const insets = useSafeAreaInsets();
 
   if (isLoading) {
@@ -69,9 +69,18 @@ function AppNavigation() {
     <View style={styles.appRoot}>
       <StatusBar barStyle="light-content" backgroundColor="#101010" />
       {saveError !== '' && (
-        <Text style={styles.saveWarning} accessibilityRole="alert">
-          {saveError}
-        </Text>
+        <View style={styles.saveWarningRow}>
+          <Text style={styles.saveWarningText} accessibilityRole="alert">
+            {saveError}
+          </Text>
+          <TouchableOpacity
+            style={styles.saveWarningAction}
+            onPress={retrySave}
+            accessibilityRole="button"
+          >
+            <Text style={styles.saveWarningActionText}>Try Again</Text>
+          </TouchableOpacity>
+        </View>
       )}
       <NavigationContainer>
         <Tab.Navigator

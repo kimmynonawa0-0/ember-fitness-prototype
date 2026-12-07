@@ -398,13 +398,30 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 8,
   },
-  saveWarning: {
+  saveWarningRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
     backgroundColor: '#3a2420',
-    color: '#ffb09a',
-    fontSize: 12,
     paddingHorizontal: 14,
     paddingVertical: 8,
+  },
+  saveWarningText: {
+    flex: 1,
+    color: '#ffb09a',
+    fontSize: 12,
+    lineHeight: 18,
     textAlign: 'center',
+  },
+  saveWarningAction: {
+    marginLeft: 12,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+  },
+  saveWarningActionText: {
+    color: '#ffb09a',
+    fontSize: 12,
+    fontWeight: 'bold',
+    textDecorationLine: 'underline',
   },
   messageScreen: {
     flex: 1,
