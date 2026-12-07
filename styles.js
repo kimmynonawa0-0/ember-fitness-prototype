@@ -300,6 +300,16 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     fontSize: 14,
   },
+  clearSearchButton: {
+    paddingVertical: 11,
+    paddingHorizontal: 10,
+    marginLeft: 8,
+  },
+  clearSearchText: {
+    color: '#f07842',
+    fontSize: 13,
+    fontWeight: 'bold',
+  },
   refreshButton: {
     paddingVertical: 11,
     paddingHorizontal: 12,

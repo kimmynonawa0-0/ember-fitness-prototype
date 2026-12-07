@@ -156,8 +156,21 @@ export default function ExerciseLibraryScreen({ navigation }) {
           onChangeText={setSearch}
           placeholder="Search exercise or muscle"
           placeholderTextColor="#777777"
+          autoCapitalize="none"
+          autoCorrect={false}
+          returnKeyType="search"
           accessibilityLabel="Search exercise guide"
         />
+        {search !== '' && (
+          <TouchableOpacity
+            style={styles.clearSearchButton}
+            onPress={() => setSearch('')}
+            accessibilityRole="button"
+            accessibilityLabel="Clear exercise search"
+          >
+            <Text style={styles.clearSearchText}>Clear</Text>
+          </TouchableOpacity>
+        )}
         <TouchableOpacity
           style={styles.refreshButton}
           onPress={refreshExercises}
