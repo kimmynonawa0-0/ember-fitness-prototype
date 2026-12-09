@@ -1,5 +1,12 @@
-import React from 'react';
-import { ActivityIndicator, StatusBar, Text, TouchableOpacity, View } from 'react-native';
+import React, { useState } from 'react';
+import {
+  ActivityIndicator,
+  Modal,
+  StatusBar,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import {
@@ -31,6 +38,12 @@ function LoadingScreen() {
 
 function StorageErrorScreen() {
   const { retryLoading, clearSavedWorkouts } = useWorkoutContext();
+  const [isConfirmingClear, setIsConfirmingClear] = useState(false);
+
+  function confirmClearSavedWorkouts() {
+    setIsConfirmingClear(false);
+    clearSavedWorkouts();
+  }
 
   return (
     <SafeAreaView style={styles.messageScreen}>
@@ -45,10 +58,44 @@ function StorageErrorScreen() {
       </TouchableOpacity>
       <TouchableOpacity
         style={styles.secondaryButton}
-        onPress={clearSavedWorkouts}
+        onPress={() => setIsConfirmingClear(true)}
+        accessibilityRole="button"
       >
         <Text style={styles.secondaryButtonText}>Clear Saved Data</Text>
       </TouchableOpacity>
+
+      <Modal
+        visible={isConfirmingClear}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setIsConfirmingClear(false)}
+      >
+        <View style={styles.modalBackdrop}>
+          <View style={styles.modalCard}>
+            <Text style={styles.sectionTitle}>Clear saved data?</Text>
+            <Text style={styles.modalMessage}>
+              This removes the saved workouts from this device. It cannot be undone.
+            </Text>
+            <View style={styles.modalActions}>
+              <TouchableOpacity
+                style={styles.secondaryButton}
+                onPress={() => setIsConfirmingClear(false)}
+                accessibilityRole="button"
+              >
+                <Text style={styles.secondaryButtonText}>Cancel</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={styles.dangerButton}
+                onPress={confirmClearSavedWorkouts}
+                accessibilityRole="button"
+                accessibilityLabel="Confirm clear saved data"
+              >
+                <Text style={styles.dangerButtonText}>Clear Data</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 }
