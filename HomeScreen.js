@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import {
+  AccessibilityInfo,
   ScrollView,
   Text,
   TextInput,
@@ -24,9 +25,12 @@ export default function HomeScreen({ navigation, route }) {
     const selectedExercise = route.params?.exerciseName;
 
     if (selectedExercise) {
+      const selectionMessage = 'Exercise selected. Enter your reps to save it.';
+
       setExercise(selectedExercise);
-      setMessage('Exercise selected. Enter your reps to save it.');
+      setMessage(selectionMessage);
       setMessageType('success');
+      AccessibilityInfo.announceForAccessibility(selectionMessage);
       navigation.setParams({ exerciseName: undefined });
     }
   }, [navigation, route.params?.exerciseName]);
@@ -60,8 +64,11 @@ export default function HomeScreen({ navigation, route }) {
     const workoutInput = parseWorkoutInput(exercise, reps);
 
     if (workoutInput === null) {
-      setMessage('Enter an exercise name and a positive whole number of reps.');
+      const errorMessage = 'Enter an exercise name and a positive whole number of reps.';
+
+      setMessage(errorMessage);
       setMessageType('error');
+      AccessibilityInfo.announceForAccessibility(errorMessage);
       return;
     }
 
@@ -72,10 +79,13 @@ export default function HomeScreen({ navigation, route }) {
       createdAt: new Date().toISOString(),
     });
 
+    const successMessage = `${workoutInput.name} was added to today's activity.`;
+
     setExercise('');
     setReps('');
-    setMessage(`${workoutInput.name} was added to today's activity.`);
+    setMessage(successMessage);
     setMessageType('success');
+    AccessibilityInfo.announceForAccessibility(successMessage);
   }
 
   return (

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import {
+  AccessibilityInfo,
   FlatList,
   KeyboardAvoidingView,
   Modal,
@@ -65,7 +66,10 @@ export default function HistoryScreen({ navigation }) {
     const workoutInput = parseWorkoutInput(editName, editReps);
 
     if (workoutInput === null) {
-      setEditMessage('Enter an exercise name and a positive whole number of reps.');
+      const errorMessage = 'Enter an exercise name and a positive whole number of reps.';
+
+      setEditMessage(errorMessage);
+      AccessibilityInfo.announceForAccessibility(errorMessage);
       return;
     }
 
@@ -74,6 +78,7 @@ export default function HistoryScreen({ navigation }) {
       reps: workoutInput.reps,
     });
     setNotice('Workout updated.');
+    AccessibilityInfo.announceForAccessibility('Workout updated.');
     closeEditor();
   }
 
@@ -94,6 +99,7 @@ export default function HistoryScreen({ navigation }) {
 
     deleteWorkout(deletingWorkout.id);
     setNotice('Workout deleted.');
+    AccessibilityInfo.announceForAccessibility('Workout deleted.');
     setDeletingWorkout(null);
   }
 
